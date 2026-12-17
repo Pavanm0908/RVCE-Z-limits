@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PAPYRON</title>
+    <style>
+        body {
+            background: #0b1424;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        h1 {
+            color: #38bdf8;
+            font-size: 48px;
+            letter-spacing: 8px;
+        }
+        #status {
+            color: #34d399;
+        }
+    </style>
+</head>
+<body>
+    <h1>PAPYRON</h1>
+    <h2>Intelligent Supply Chain Visibility</h2>
+    <p>Every sheet. Every mile.</p>
+    <p id="status">Connecting to backend...</p>
+
+    <script>
+        fetch("/api/health")
+            .then(response => {
+                if (!response.ok) throw new Error();
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById("status").textContent =
+                    "Backend connected: " + data.status;
+            })
+            .catch(() => {
+                document.getElementById("status").textContent =
+                    "Backend connection failed";
+            });
+    </script>
+</body>
+</html>
