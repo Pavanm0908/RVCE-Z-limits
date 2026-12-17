@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAPYRON — Track Your Shipment</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="tracking-shell">
+    <header class="tracking-header">
+      <a href="index.html" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">PAPYRON</span>
+          <span class="brand-tagline">Every sheet. Every mile.</span>
+        </div>
+      </a>
+
+      <span id="wsStatusPill" class="status-pill connecting" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="wsStatusLabel">Connecting...</span>
+      </span>
+    </header>
+
+    <main class="tracking-container">
+      <div class="tracking-hero">
+        <h1>Track Your Paper Shipment</h1>
+        <p>Enter your PAPYRON tracking ID for live shipment status and history.</p>
+      </div>
+
+      <div class="card">
+        <form id="trackSearchForm" class="tracking-search-form" novalidate>
+          <input id="trackSearchInput" type="text" class="input" placeholder="PPR-20261217-..." aria-label="Tracking ID" required />
+          <button id="trackSearchBtn" type="submit" class="btn btn-primary">Track Shipment</button>
+        </form>
+        <div id="trackFeedback" class="alert hidden" style="margin-top: 14px;" role="alert"></div>
+      </div>
+
+      <div id="trackResultCard" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Shipment Details</h2>
+            <p class="card-description">Updates automatically when status changes are broadcast</p>
+          </div>
+        </div>
+
+        <div id="trackDetailsGrid" class="detail-grid" style="margin-bottom: 24px;"></div>
+
+        <h3 class="card-title" style="margin-bottom: 14px;">Shipment Timeline</h3>
+        <div id="trackTimeline" class="timeline"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>
